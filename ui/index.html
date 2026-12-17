@@ -1,0 +1,346 @@
+<!doctype html>
+<html lang="en" data-theme="dark">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>AniVideo1Shrink</title>
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body>
+    <div class="app-shell">
+      <aside class="nav-rail">
+        <div class="brand-badge">
+          <img src="logo.png" alt="AniVideo1Shrink" class="brand-logo" />
+        </div>
+
+        <button id="scanNowBtn" class="m3-fab" type="button" title="Scan library now" aria-label="Scan library now">
+          <svg viewBox="0 0 24 24" width="24" height="24" aria-hidden="true"><path fill="currentColor" d="M17.65 6.35A7.958 7.958 0 0012 4c-4.42 0-7.99 3.58-7.99 8s3.57 8 7.99 8c3.73 0 6.84-2.55 7.73-6h-2.08A5.99 5.99 0 0112 18c-3.31 0-6-2.69-6-6s2.69-6 6-6c1.66 0 3.14.69 4.22 1.78L13 11h7V4l-2.35 2.35z"/></svg>
+        </button>
+
+        <nav class="rail-nav" aria-label="Primary navigation">
+          <button class="tab active" data-tab="jobs" type="button" aria-selected="true">
+            <span class="rail-indicator">
+              <svg viewBox="0 0 24 24" width="24" height="24" aria-hidden="true"><path fill="currentColor" d="M18 4l2 4h-3l-2-4h-2l2 4h-3l-2-4H8l2 4H7L5 4H4c-1.1 0-1.99.9-1.99 2L2 18c0 1.1.9 2 2 2h16c1.1 0 2-.9 2-2V4h-4z"/></svg>
+            </span>
+            <span class="rail-label">Jobs</span>
+          </button>
+          <button class="tab" data-tab="config" type="button" aria-selected="false">
+            <span class="rail-indicator">
+              <svg viewBox="0 0 24 24" width="24" height="24" aria-hidden="true"><path fill="currentColor" d="M3 17v2h6v-2H3zM3 5v2h10V5H3zm10 16v-2h8v-2h-8v-2h-2v6h2zM7 9v2H3v2h4v2h2V9H7zm14 4v-2H11v2h10zm-6-4h2V7h4V5h-4V3h-2v6z"/></svg>
+            </span>
+            <span class="rail-label">Config</span>
+          </button>
+          <button class="tab" data-tab="logs" type="button" aria-selected="false">
+            <span class="rail-indicator">
+              <svg viewBox="0 0 24 24" width="24" height="24" aria-hidden="true"><path fill="currentColor" d="M19 3H5c-1.1 0-2 .9-2 2v14c0 1.1.9 2 2 2h14c1.1 0 2-.9 2-2V5c0-1.1-.9-2-2-2zm-5 14H7v-2h7v2zm3-4H7v-2h10v2zm0-4H7V7h10v2z"/></svg>
+            </span>
+            <span class="rail-label">Logs</span>
+          </button>
+        </nav>
+
+        <div class="rail-footer">
+          <button id="themeToggleBtn" class="icon-btn" type="button" title="Toggle light/dark theme" aria-label="Toggle light/dark theme">
+            <svg class="icon-sun" viewBox="0 0 24 24" width="24" height="24" aria-hidden="true"><path fill="currentColor" d="M12 7c-2.76 0-5 2.24-5 5s2.24 5 5 5 5-2.24 5-5-2.24-5-5-5zM2 13h2c.55 0 1-.45 1-1s-.45-1-1-1H2c-.55 0-1 .45-1 1s.45 1 1 1zm18 0h2c.55 0 1-.45 1-1s-.45-1-1-1h-2c-.55 0-1 .45-1 1s.45 1 1 1zM11 2v2c0 .55.45 1 1 1s1-.45 1-1V2c0-.55-.45-1-1-1s-1 .45-1 1zm0 18v2c0 .55.45 1 1 1s1-.45 1-1v-2c0-.55-.45-1-1-1s-1 .45-1 1zM5.99 4.58a.996.996 0 00-1.41 0 .996.996 0 000 1.41l1.06 1.06c.39.39 1.03.39 1.41 0s.39-1.03 0-1.41L5.99 4.58zm12.37 12.37a.996.996 0 00-1.41 0 .996.996 0 000 1.41l1.06 1.06c.39.39 1.03.39 1.41 0a.996.996 0 000-1.41l-1.06-1.06zm1.06-10.96a.996.996 0 000-1.41.996.996 0 00-1.41 0l-1.06 1.06c-.39.39-.39 1.03 0 1.41s1.03.39 1.41 0l1.06-1.06zM7.05 18.36a.996.996 0 000-1.41.996.996 0 00-1.41 0l-1.06 1.06c-.39.39-.39 1.03 0 1.41s1.03.39 1.41 0l1.06-1.06z"/></svg>
+            <svg class="icon-moon" viewBox="0 0 24 24" width="24" height="24" aria-hidden="true"><path fill="currentColor" d="M12 3a9 9 0 109 9c0-.46-.04-.92-.1-1.36a5.389 5.389 0 01-4.4 2.26 5.403 5.403 0 01-3.14-9.8c-.44-.06-.9-.1-1.36-.1z"/></svg>
+          </button>
+        </div>
+      </aside>
+
+      <div class="main-column">
+        <header class="topbar">
+          <div class="brand-title">
+            <h1>AniVideo1Shrink</h1>
+          </div>
+
+          <div class="topbar-actions">
+            <div id="qbBadge" class="pill pill-muted" title="qBittorrent WebUI status">
+              qBittorrent: Checking...
+            </div>
+            <div id="scanBadge" class="pill pill-muted">Idle</div>
+
+            <button id="cancelActiveBtn" class="btn btn-danger hidden" type="button">
+              Cancel Active
+            </button>
+
+            <label class="toggle-wrap" title="Enable or disable automatic background compression">
+              <input id="enableToggle" type="checkbox" />
+              <span class="toggle-slider"></span>
+              <span id="enableLabel" class="toggle-text">Disabled</span>
+            </label>
+          </div>
+        </header>
+
+        <div class="content-scroll">
+          <section class="stats-grid">
+            <div class="stat-card">
+              <span class="stat-label">Queued</span>
+              <strong id="statQueued" class="stat-value">0</strong>
+            </div>
+            <div class="stat-card">
+              <span class="stat-label">Waiting qBittorrent</span>
+              <strong id="statWaiting" class="stat-value">0</strong>
+            </div>
+            <div class="stat-card stat-card--completed">
+              <span class="stat-label">Completed</span>
+              <strong id="statCompleted" class="stat-value">0</strong>
+            </div>
+            <div class="stat-card stat-card--failed">
+              <span class="stat-label">Failed</span>
+              <strong id="statFailed" class="stat-value">0</strong>
+            </div>
+          </section>
+
+          <section id="activeCard" class="active-card hidden">
+            <div class="active-header">
+              <div>
+                <span class="active-tag">ENCODING NOW</span>
+                <h2 id="activeTitle">-</h2>
+                <p id="activeDetail" class="muted"></p>
+              </div>
+              <div class="active-metrics">
+                <span id="activePct">0.0%</span>
+                <span id="activeSpeed" class="muted">-</span>
+                <span id="activeEta" class="muted">ETA -</span>
+              </div>
+            </div>
+            <div class="progress-track">
+              <div id="activeProgressBar" class="progress-fill" style="width: 0%"></div>
+            </div>
+          </section>
+
+          <main class="tab-panels">
+            <section id="tab-jobs" class="tab-panel active">
+              <div class="toolbar">
+                <div class="filter-group">
+                  <select id="statusFilter">
+                    <option value="all">All Statuses</option>
+                    <option value="encoding">Active (Encoding)</option>
+                    <option value="queued">Queued</option>
+                    <option value="waiting_download">Waiting Download</option>
+                    <option value="completed">Completed</option>
+                    <option value="skipped">Skipped</option>
+                    <option value="failed">Failed</option>
+                    <option value="cancelled">Cancelled</option>
+                  </select>
+                  <label class="search-field">
+                    <svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><path fill="currentColor" d="M15.5 14h-.79l-.28-.27A6.471 6.471 0 0016 9.5 6.5 6.5 0 109.5 16c1.61 0 3.09-.59 4.23-1.57l.27.28v.79l5 4.99L20.49 19l-4.99-5zm-6 0C7.01 14 5 11.99 5 9.5S7.01 5 9.5 5 14 7.01 14 9.5 11.99 14 9.5 14z"/></svg>
+                    <input id="searchInput" type="search" placeholder="Filter by file or folder name..." />
+                  </label>
+                </div>
+                <div class="toolbar-actions">
+                  <button id="clearAllCachesBtn" class="btn btn-secondary" type="button">
+                    Clear All Caches
+                  </button>
+                  <button id="clearFinishedBtn" class="btn btn-secondary" type="button">
+                    Clear Finished
+                  </button>
+                </div>
+              </div>
+
+              <div class="table-wrap">
+                <table class="jobs-table">
+                  <thead>
+                    <tr>
+                      <th>Relative Path</th>
+                      <th>Status</th>
+                      <th>Progress</th>
+                      <th>Size (Src -&gt; Out)</th>
+                      <th>Actions</th>
+                    </tr>
+                  </thead>
+                  <tbody id="jobsTbody">
+                    <tr>
+                      <td colspan="5" class="empty-cell">Scanning library...</td>
+                    </tr>
+                  </tbody>
+                </table>
+              </div>
+            </section>
+
+            <section id="tab-config" class="tab-panel">
+              <form id="configForm" class="config-form">
+                <div class="config-section">
+                  <h3>Library &amp; Paths</h3>
+                  <div class="form-grid">
+                    <label>
+                      <span>Original Library Folder</span>
+                      <input id="cfgSourceDir" type="text" required />
+                    </label>
+                    <label>
+                      <span>Compressed Output Folder</span>
+                      <input id="cfgOutputDir" type="text" required />
+                    </label>
+                    <label>
+                      <span>FFmpeg Path</span>
+                      <input id="cfgFfmpegPath" type="text" />
+                    </label>
+                    <label>
+                      <span>FFprobe Path</span>
+                      <input id="cfgFfprobePath" type="text" />
+                    </label>
+                    <label>
+                      <span>Video Extensions (comma-separated)</span>
+                      <input id="cfgVideoExts" type="text" />
+                    </label>
+                    <label>
+                      <span>Scan Interval (seconds)</span>
+                      <input id="cfgScanInterval" type="number" min="5" max="3600" />
+                    </label>
+                    <label>
+                      <span>File Stability Window (seconds)</span>
+                      <input id="cfgStabilitySecs" type="number" min="3" max="600" />
+                    </label>
+                  </div>
+                </div>
+
+                <div class="config-section">
+                  <div class="section-head">
+                    <h3>qBittorrent Completion Check</h3>
+                    <button id="testQbBtn" class="btn btn-secondary" type="button">
+                      Test qBittorrent Connection
+                    </button>
+                  </div>
+                  <p id="qbTestResult" class="hint-text"></p>
+                  <div class="form-grid">
+                    <label>
+                      <span>Check Mode</span>
+                      <select id="cfgQbMode">
+                        <option value="hybrid">Hybrid (qBittorrent WebUI + Filesystem stability)</option>
+                        <option value="qbittorrent_only">Strict qBittorrent WebUI Only (100% tracked)</option>
+                        <option value="filesystem_only">Filesystem Only (.!qB check + stability)</option>
+                      </select>
+                    </label>
+                    <label>
+                      <span>qBittorrent WebUI URL</span>
+                      <input id="cfgQbUrl" type="text" placeholder="http://127.0.0.1:8080" />
+                    </label>
+                    <label>
+                      <span>WebUI Username</span>
+                      <input id="cfgQbUser" type="text" />
+                    </label>
+                    <label>
+                      <span>WebUI Password</span>
+                      <input id="cfgQbPass" type="password" placeholder="Leave blank if localhost auth bypassed" />
+                    </label>
+                    <label class="checkbox-field">
+                      <input id="cfgClearQbPass" type="checkbox" />
+                      <span>Clear saved qBittorrent password</span>
+                    </label>
+                    <label class="checkbox-field">
+                      <input id="cfgAllowOffline" type="checkbox" />
+                      <span>In Hybrid mode, allow encoding via filesystem stability if qBittorrent is closed</span>
+                    </label>
+                  </div>
+                </div>
+
+                <div class="config-section">
+                  <h3>AV1 Encoding &amp; Subtitles</h3>
+                  <div class="form-grid">
+                    <label>
+                      <span>Video Encoder</span>
+                      <select id="cfgVideoEncoder">
+                        <option value="libsvtav1">libsvtav1 (Software SVT-AV1 - Best Quality/Size)</option>
+                        <option value="libaom-av1">libaom-av1 (Reference AV1)</option>
+                        <option value="av1_qsv">av1_qsv (Intel QuickSync)</option>
+                        <option value="av1_nvenc">av1_nvenc (RTX 40+ NVENC)</option>
+                        <option value="av1_amf">av1_amf (AMD AMF)</option>
+                      </select>
+                    </label>
+                    <label>
+                      <span>Output Container</span>
+                      <select id="cfgContainer">
+                        <option value="mkv">MKV (Preserves ASS/PGS subs &amp; fonts)</option>
+                        <option value="mp4">MP4 (Max browser compatibility)</option>
+                      </select>
+                    </label>
+                    <label>
+                      <span>CRF Quality (lower = higher quality, 24-34 typical)</span>
+                      <input id="cfgCrf" type="number" min="10" max="63" />
+                    </label>
+                    <label>
+                      <span>SVT-AV1 Preset (0 = slowest/best, 13 = fastest; 6 balanced)</span>
+                      <input id="cfgPreset" type="number" min="0" max="13" />
+                    </label>
+                    <label>
+                      <span>Pixel Format</span>
+                      <select id="cfgPixFmt">
+                        <option value="yuv420p10le">yuv420p10le (10-bit, recommended)</option>
+                        <option value="yuv420p">yuv420p (8-bit)</option>
+                      </select>
+                    </label>
+                    <label>
+                      <span>SVT-AV1 Params</span>
+                      <input id="cfgSvtParams" type="text" placeholder="tune=0:film-grain=4" />
+                    </label>
+                    <label>
+                      <span>Audio Codec</span>
+                      <select id="cfgAudioCodec">
+                        <option value="libopus">libopus (Opus - best efficiency)</option>
+                        <option value="aac">aac (AAC - broad compatibility)</option>
+                        <option value="copy">copy (Keep original audio stream)</option>
+                      </select>
+                    </label>
+                    <label>
+                      <span>Audio Bitrate</span>
+                      <input id="cfgAudioBitrate" type="text" placeholder="128k" />
+                    </label>
+                    <label>
+                      <span>Max Video Height (0 = keep original)</span>
+                      <input id="cfgMaxHeight" type="number" min="0" max="4320" />
+                    </label>
+                    <label>
+                      <span>External Subtitles (.ass/.srt/.ssa)</span>
+                      <select id="cfgSidecarSubMode">
+                        <option value="if_not_embedded">Copy if NOT embedded in video (Recommended)</option>
+                        <option value="always">Always copy sidecar subtitles</option>
+                        <option value="never">Never copy sidecar subtitles</option>
+                      </select>
+                    </label>
+                    <label>
+                      <span>If Source Is Already AV1</span>
+                      <select id="cfgAlreadyAv1">
+                        <option value="copy">Copy directly to Compressed folder</option>
+                        <option value="skip">Skip (do not copy or re-encode)</option>
+                        <option value="reencode">Re-encode anyway</option>
+                      </select>
+                    </label>
+                    <label>
+                      <span>Chunk Cache Segment Duration (seconds)</span>
+                      <input id="cfgChunkDurationSecs" type="number" min="30" max="1800" />
+                    </label>
+                    <label class="checkbox-field">
+                      <input id="cfgEnableChunkCache" type="checkbox" />
+                      <span>Enable Resumable Chunk Cache inside target folder (survives unexpected exits; auto-removed after finish)</span>
+                    </label>
+                    <label class="checkbox-field">
+                      <input id="cfgDownmixStereo" type="checkbox" />
+                      <span>Downmix audio to stereo (2ch) when re-encoding audio</span>
+                    </label>
+                  </div>
+                </div>
+
+                <div class="form-actions">
+                  <span id="saveToast" class="hint-text"></span>
+                  <button id="resetConfigBtn" class="btn btn-secondary" type="button">
+                    Reset Defaults
+                  </button>
+                  <button class="btn btn-primary" type="submit">Save Configuration</button>
+                </div>
+              </form>
+            </section>
+
+            <section id="tab-logs" class="tab-panel">
+              <div class="toolbar">
+                <span class="muted">Newest entries shown first (up to 300 entries)</span>
+                <button id="clearLogsBtn" class="btn btn-secondary" type="button">Clear Logs</button>
+              </div>
+              <div id="logsContainer" class="logs-box"></div>
+            </section>
+          </main>
+        </div>
+      </div>
+    </div>
+
+    <script src="app.js"></script>
+  </body>
+</html>
