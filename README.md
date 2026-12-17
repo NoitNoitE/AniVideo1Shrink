@@ -4,6 +4,7 @@ Personal script which let me compress Yuri animates and watch those, 100% Slop a
 
 Tauri for GUI.
 Fetch non-AV1 codec video and convert it into AV1.
+![](demo.png)
 ## Install
 ### Prerequisites
 
